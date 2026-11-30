@@ -15,7 +15,6 @@ import seaborn as sns
 from dotenv import load_dotenv
 from sklearn.metrics import root_mean_squared_error
 from sklearn.model_selection import train_test_split
-
 from src.data.build_features import build_features
 from src.data.check import (
     check_code_commune_formatting,
