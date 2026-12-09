@@ -1,0 +1,39 @@
+name: Python package
+
+on: [push]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Python
+        # This is the version of the action for setting up Python, not the Python version.
+        uses: actions/setup-python@v5
+        with:
+          # Semantic version range syntax or exact version of a Python version
+          python-version: '3.x'
+          # Optional - x64 or x86 architecture, defaults to x64
+          architecture: 'x64'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+            version: latest-known
+            require-checksums: true
+      - name: Install dependencies
+        run:
+            uv add pylint --dev
+            uv sync
+      - name: Evaluate code's quality
+        run:
+            uv run pylint main.py --fail-under=5
+          # You can test your matrix by printing the current Python version
+      - name: Test affichage métrique
+        run: uv run main.py
+      - name: Display Python version
+        run: python -c "import sys; print(sys.version)"
+
+
